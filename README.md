@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Voice Agent
 
-## Getting Started
+An AI-powered voice assistant that allows users to communicate naturally through voice. The application converts spoken input into text, processes it using Google's Gemini model, and responds with generated speech.
 
-First, run the development server:
+## Features
+
+- **Voice Recording:** Record user input directly through the browser.
+- **Speech-to-Text:** Convert spoken audio into text using Deepgram Nova-3.
+- **AI-Powered Responses:** Generate intelligent responses using Google Gemini.
+- **Text-to-Speech:** Convert AI-generated responses into audio using Deepgram Aura-2.
+- **Conversation History:** Maintain conversation context across multiple interactions during the current session.
+- **Clear Conversation:** Reset the conversation history and recorded content.
+
+## Tech Stack
+
+- Next.js
+- React
+- TypeScript
+- Google Gemini API
+- Deepgram API
+- Tailwind CSS
+
+## Project Structure
+
+```text
+ai-voice-agent/
+├── app/
+│   ├── api/
+│   │   ├── chat/
+│   │   │   └── route.ts
+│   │   ├── deepgram-token/
+│   │   │   └── route.ts
+│   │   ├── speak/
+│   │   │   └── route.ts
+│   │   └── transcribe/
+│   │       └── route.ts
+│   ├── page.tsx
+│   └── ...
+├── public/
+├── .env.local
+├── .gitignore
+├── package.json
+└── README.md
+```
+
+## Installation
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/YOUR_USERNAME/ai-voice-agent.git
+cd ai-voice-agent
+```
+
+**2. Install dependencies**
+
+```bash
+npm install
+```
+
+**3. Configure environment variables**
+
+Create a `.env.local` file in the root directory:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key
+DEEPGRAM_API_KEY=your_deepgram_api_key
+```
+
+Add your own API keys from Google AI Studio and Deepgram.
+
+**4. Run the development server**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Description |
+|---|---|
+| `GEMINI_API_KEY` | Google Gemini API authentication |
+| `DEEPGRAM_API_KEY` | Deepgram API authentication |
 
-## Learn More
+## Security
 
-To learn more about Next.js, take a look at the following resources:
+- API keys are stored in `.env.local`.
+- Environment files are excluded from Git using `.gitignore`.
+- API requests involving secret keys are handled through server-side API routes.
+- Never expose or commit API keys to a public repository.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## License
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is available for educational and portfolio purposes.
